@@ -1,15 +1,11 @@
-on:
-  push:
-    branches: [ staging, trying, master ]
-  pull_request:
-  merge_group:
+on: push
 
 name: Code formatting check
 
 jobs:
   fmt:
     name: Rustfmt
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Use the latest stable rustc

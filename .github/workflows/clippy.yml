@@ -1,12 +1,9 @@
-on:
-  push:
-    branches: [staging, trying, master]
-  pull_request:
+on: push
 
 name: Clippy check
 jobs:
   clippy_check:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Use the latest stable rustc
@@ -19,5 +16,6 @@ jobs:
         with:
           key: v0.22.0
 
-      - run: cargo clippy --examples --features=stm32f479,usb_fs,sdio-host,can,i2s,fsmc_lcd,rtic1
+      - run: cargo clippy --examples 
+          --features=stm32f479,usb_fs,sdio-host,can,i2s,fsmc_lcd,rtic1
 

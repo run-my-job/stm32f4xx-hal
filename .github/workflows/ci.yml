@@ -1,23 +1,20 @@
-on:
-  push:
-    branches: ["master"]
-  pull_request:
-  merge_group:
+on: push
 
 name: Continuous integration
 
 jobs:
   ci:
     name: CI
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: [check]
     if: always()
     steps:
       - name: Done
-        run: jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
+        run: jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs)
+          }}'
 
   check:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         mcu:
@@ -51,7 +48,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Use the latest ${{ matrix.rust }} rustc
-        run: rustup update ${{ matrix.rust }} && rustup default ${{ matrix.rust }}
+        run: rustup update ${{ matrix.rust }} && rustup default ${{ matrix.rust 
+          }}
       - name: Add Cortex-M4F target
         run: rustup target add thumbv7em-none-eabihf
 
@@ -60,4 +58,5 @@ jobs:
         with:
           key: v0.22.0-${{ matrix.mcu }}
 
-      - run: cargo check --features=${{ matrix.mcu }},${{ matrix.features }} --examples
+      - run: cargo check --features=${{ matrix.mcu }},${{ matrix.features }} 
+          --examples
